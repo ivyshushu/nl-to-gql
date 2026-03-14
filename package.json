@@ -1,0 +1,26 @@
+{
+  "name": "nl-to-gql",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=18.3.0" },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".":           { "import": "./dist/src/index.js",    "types": "./dist/src/index.d.ts" },
+    "./retrieve":  { "import": "./dist/src/retrieve.js", "types": "./dist/src/retrieve.d.ts" },
+    "./generate":  { "import": "./dist/src/generate.js", "types": "./dist/src/generate.d.ts" },
+    "./validate":  { "import": "./dist/src/validate.js", "types": "./dist/src/validate.d.ts" },
+    "./execute":   { "import": "./dist/src/execute.js",  "types": "./dist/src/execute.d.ts" },
+    "./indexer":   { "import": "./dist/src/indexer.js",  "types": "./dist/src/indexer.d.ts" }
+  },
+  "bin": { "nl-to-gql": "./dist/bin/nl-to-gql.js" },
+  "files": ["dist/", "scripts/", "references/", "SKILL.md"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --test",
+    "example": "tsx examples/blog/run.ts"
+  },
+  "dependencies": { "graphql": "^16" },
+  "devDependencies": { "typescript": "^5", "@types/node": "^20", "tsx": "^4" }
+}
